@@ -1139,6 +1139,7 @@ class _ExpenseListCard extends StatelessWidget {
     return AppCard(
       onTap: onTap,
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
             width: 44,
@@ -1158,13 +1159,25 @@ class _ExpenseListCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  expense.description,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: textTheme.titleMedium,
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Text(
+                        expense.description,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: textTheme.titleMedium,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    AmountText(
+                      expense.amountPaise,
+                      style: textTheme.titleLarge,
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 4),
+                const SizedBox(height: 6),
                 Wrap(
                   spacing: 6,
                   runSpacing: 4,
@@ -1183,49 +1196,32 @@ class _ExpenseListCard extends StatelessWidget {
                       'Split among ${expense.splits.length}',
                       style: textTheme.bodySmall,
                     ),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 2,
+                      ),
+                      decoration: BoxDecoration(
+                        color: scheme.surfaceContainerLow,
+                        borderRadius: BorderRadius.circular(
+                          TripKhataTheme.radiusFull,
+                        ),
+                      ),
+                      child: Text(
+                        expense.paymentMode.label,
+                        style: textTheme.labelSmall,
+                      ),
+                    ),
+                    Text(
+                      AppDateFormatters.timeOnly(expense.createdAt),
+                      style: textTheme.bodySmall?.copyWith(
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
+                    ),
                   ],
                 ),
               ],
             ),
-          ),
-          const SizedBox(width: 10),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              AmountText(
-                expense.amountPaise,
-                style: textTheme.titleLarge,
-              ),
-              const SizedBox(height: 4),
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 2,
-                    ),
-                    decoration: BoxDecoration(
-                      color: scheme.surfaceContainerLow,
-                      borderRadius: BorderRadius.circular(
-                        TripKhataTheme.radiusFull,
-                      ),
-                    ),
-                    child: Text(
-                      expense.paymentMode.label,
-                      style: textTheme.labelSmall,
-                    ),
-                  ),
-                  const SizedBox(width: 6),
-                  Text(
-                    AppDateFormatters.timeOnly(expense.createdAt),
-                    style: textTheme.bodySmall?.copyWith(
-                      fontFeatures: const [FontFeature.tabularFigures()],
-                    ),
-                  ),
-                ],
-              ),
-            ],
           ),
         ],
       ),

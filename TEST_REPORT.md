@@ -2,7 +2,7 @@
 
 - **Date:** 2026-12-11
 - **App / Package:** TripKhata (`com.tripkhata.app`)
-- **Version:** `1.0.0+2` (`versionCode = 2`)
+- **Version:** `1.0.0+3` (`versionCode = 3`)
 - **Flutter / Dart:** Flutter `3.50.3` (stable) · Dart `3.14.3`
 
 ## Static Analysis & Dependency Checks
@@ -15,7 +15,7 @@
 
 ## Automated Test Results (`flutter test -r expanded`)
 
-**Total: 22 / 22 tests passed (0 failed, 0 skipped)**
+**Total: 22 / 22 unit/DB/widget tests passed + 1 / 1 live Android device integration test passed (0 failed, 0 skipped)**
 
 ### 1. Unit Tests (`test/domain/financial_engine_test.dart`) — 15 passed
 - `InrFormatter`: Indian comma grouping (`₹1,23,456.75`), signed balances (`+₹1,450`, `-₹1,250`), huge integer paise (`₹99,99,99,999.99`), input parsing & invalid/negative/3-decimal rejection.
@@ -30,19 +30,19 @@
 - Real **v1 → v2 schema migration** test against a raw SQLite v1 file DB preserving legacy trips, members, and expenses while adding v2 columns (`default_split_rule`, `note`, `receipt_path`).
 - File-backed SQLite persistence across DB close/reopen + backup `replace` and `merge` transactions.
 
-### 3. Widget & End-to-End Flow Tests (`test/widget/app_flows_test.dart`) — 3 passed
+### 3. Widget & Responsive Tests (`test/widget/app_flows_test.dart`) — 3 passed
 - **Full offline E2E flow:** Local profile setup (empty validation + Gujarati/emoji name) → My Trips empty state → Create 3-day trip with 4 members (short name & duplicate member validation) → Add expenses on 2 days leaving 1 day empty (`No shared expenses on this day`) → Exact split remainder blocks Save until balanced + one-tap `Split equally among everyone` → Edit expense (`₹800 → ₹900`) → Delete + Undo snackbar → Members & Balances tabs → Settle Up (`Mark as paid`) → Final Report (`FINAL COST PER PERSON`, `Trip insights`) → `End Trip` warning & lock → Offline multi-page PDF generation (`20,150` bytes, `%PDF-` header verified) → JSON backup export, DB wipe, restore, and read-only lock verification.
-- **Responsive narrow phone (`320dp`, `1.3x` text scale, Dark theme, Gujarati/emoji):** Zero `RenderFlex` overflow exceptions on My Trips and Trip Dashboard.
+- **Responsive narrow phone (`320dp`, `1.3x` text scale, Dark theme, Gujarati/emoji):** Zero `RenderFlex` overflow exceptions on My Trips and Trip Dashboard (including 2-digit hour timestamps).
 - **Tablet (`1024×768`) modal flow:** `AddEditExpenseSheet` dialog renders cleanly with zero overflow.
 
-## Device / Integration Test Note
-
-- **Connected Android Devices / Emulators:** `adb devices` reported 0 attached physical devices or emulators on this host during verification. Therefore, full-flow integration verification was executed via `testWidgets` backed by real in-memory/file Drift SQLite (`test/widget/app_flows_test.dart` and `test/data/database_test.dart`), and the signed release APK was compiled and verified with Android SDK build-tools.
+### 4. Live Android Integration Test (`integration_test/app_test.dart`) — 1 passed
+- **Target Device:** `emulator-5554` (`tripkhata_api35`, Android 15 / API 35 `arm64-v8a`)
+- **Verified against real on-device SQLite (`AppDatabase.defaults()`):** Full profile setup → 3-day trip with 4 members → Day 1/Day 2 expenses (with edit, delete, undo) + Day 3 empty → Settle Up → Final Report → End Trip → offline PDF generation → JSON backup, wipe, restore, and read-only lock (`00:20 +1: All tests passed!`).
 
 ## Release APK Verification
 
-- **Artifact:** `build/app/outputs/flutter-apk/app-release.apk` (`67M` / `70.4MB`)
-- **Package ID:** `com.tripkhata.app` (`versionCode='2'`, `versionName='1.0.0'`)
-- **Min / Target / Compile SDK:** `24` (`>= 23` required; Flutter 3.50 template minimum is 24) / `36` / `36`
+- **Artifact:** `build/app/outputs/flutter-apk/app-release.apk`
+- **Package ID:** `com.tripkhata.app` (`versionCode='3'`, `versionName='1.0.0'`)
+- **Min / Target / Compile SDK:** `24` (`>= 23`; Flutter 3.50 template minimum is 24) / `36` / `36`
 - **Permissions (`aapt2 dump permissions`):** Only `com.tripkhata.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` — **no `INTERNET` permission**.
 - **Signature (`apksigner verify --print-certs`):** Verified (`APK Signature Scheme v2: true`, RSA 2048-bit, `CN=TripKhata, OU=Mobile, O=TripKhata, L=Ahmedabad, ST=Gujarat, C=IN`).
