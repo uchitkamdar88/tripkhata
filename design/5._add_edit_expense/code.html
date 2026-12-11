@@ -1,0 +1,443 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add / Edit Expense — TripKhata</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-teal': '#0F766E',
+        'brand-amber': '#F59E0B',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#005C55',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F766E',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#855300',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEF3C7',
+        'light-on-secondary-container': '#684000',
+        'light-tertiary': '#7F4025',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFE5DB',
+        'light-on-tertiary-container': '#552007',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-surface-container-highest': '#94A3B8',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#1E293B',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#5EEAD4',
+        'dark-primary': '#5EEAD4',
+        'dark-on-primary': '#003733',
+        'dark-primary-container': '#0F766E',
+        'dark-on-primary-container': '#CCFBF1',
+        'dark-secondary': '#FBBF24',
+        'dark-on-secondary': '#451A03',
+        'dark-secondary-container': '#78350F',
+        'dark-on-secondary-container': '#FEF3C7',
+        'dark-tertiary': '#FFB598',
+        'dark-on-tertiary': '#552007',
+        'dark-tertiary-container': '#7F4025',
+        'dark-on-tertiary-container': '#FFE5DB',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F172A',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#0F172A',
+        'dark-surface-dim': '#0B1120',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#090D16',
+        'dark-surface-container-low': '#1E293B',
+        'dark-surface-container': '#273549',
+        'dark-surface-container-high': '#334155',
+        'dark-surface-container-highest': '#475569',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-variant': '#334155',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#F1F5F9',
+        'dark-inverse-on-surface': '#1E293B',
+        'dark-inverse-primary': '#0F766E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+        'tap-min': '44px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface-dim text-light-on-surface font-body antialiased">
+
+  <!-- Backdrop + Bottom Sheet (mobile) / Centered Modal (desktop) -->
+  <div class="min-h-[884px] flex items-end md:items-center justify-center p-0 md:p-6" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <section role="dialog" aria-modal="true" aria-labelledby="sheet-title" class="w-full md:max-w-xl rounded-t-xl md:rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-lg flex flex-col max-h-[839px]" data-stitch-vh="max-h-[839px]===max-h-[95vh]">
+      <!-- Sheet Drag Handle (mobile) & Header -->
+      <header class="px-5 pt-3 pb-4 border-b border-light-outline-variant flex flex-col gap-2 shrink-0">
+        <div class="w-10 h-1 rounded-full bg-light-outline-variant mx-auto md:hidden" aria-hidden="true"></div>
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex flex-col">
+            <h1 id="sheet-title" class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Add Shared Expense</h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Goa Beach Escape · Shared with group</p>
+          </div>
+          <a href="../trip-dashboard/TripDashboard.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Cancel and close" class="inline-flex items-center justify-center w-tap-min h-tap-min rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Scrollable Form Body -->
+      <form id="expense-form" class="p-5 overflow-y-auto flex flex-col gap-5" novalidate>
+
+        <!-- Amount & Description -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Amount (₹) <span class="text-light-error">*</span></span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="absolute left-3.5 font-headline text-title-lg text-light-on-surface-variant">₹</span>
+              <input id="exp-amount" type="number" min="1" step="1" value="2350" inputmode="decimal" oninput="recalcSplit()" class="w-full min-h-tap-min pl-8 pr-3.5 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-headline text-title-lg text-light-on-surface tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none">
+            </div>
+            <span id="amount-error" role="alert" class="hidden font-body text-body-sm text-light-error">Enter an amount greater than ₹0.</span>
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Date <span class="text-light-error">*</span></span>
+            <input id="exp-date" type="date" value="2026-12-13" min="2026-12-12" max="2026-12-16" class="w-full min-h-tap-min px-3.5 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none">
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Description <span class="text-light-error">*</span></span>
+            <span id="desc-count" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">18 / 80</span>
+          </div>
+          <input id="exp-desc" type="text" maxlength="80" value="Dinner at Britto&#39;s" oninput="updateDescCount()" placeholder="What was this shared expense for?" class="w-full min-h-tap-min px-3.5 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none">
+          <span id="desc-error" role="alert" class="hidden font-body text-body-sm text-light-error">Description is required (max 80 chars).</span>
+        </label>
+
+        <!-- Category Chips -->
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Category</span>
+          <div class="flex flex-wrap gap-2" role="radiogroup" aria-label="Expense category">
+            <button type="button" onclick="selectCat(this)" class="cat-chip inline-flex items-center gap-1.5 min-h-tap-min px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md" aria-checked="true" role="radio">Food</button>
+            <button type="button" onclick="selectCat(this)" class="cat-chip inline-flex items-center gap-1.5 min-h-tap-min px-3.5 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-md" aria-checked="false" role="radio">Stay</button>
+            <button type="button" onclick="selectCat(this)" class="cat-chip inline-flex items-center gap-1.5 min-h-tap-min px-3.5 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-md" aria-checked="false" role="radio">Transport</button>
+            <button type="button" onclick="selectCat(this)" class="cat-chip inline-flex items-center gap-1.5 min-h-tap-min px-3.5 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-md" aria-checked="false" role="radio">Fuel/Toll</button>
+            <button type="button" onclick="selectCat(this)" class="cat-chip inline-flex items-center gap-1.5 min-h-tap-min px-3.5 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-md" aria-checked="false" role="radio">Tickets</button>
+            <button type="button" onclick="selectCat(this)" class="cat-chip inline-flex items-center gap-1.5 min-h-tap-min px-3.5 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-md" aria-checked="false" role="radio">Groceries</button>
+            <button type="button" onclick="selectCat(this)" class="cat-chip inline-flex items-center gap-1.5 min-h-tap-min px-3.5 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-md" aria-checked="false" role="radio">Shopping</button>
+            <button type="button" onclick="selectCat(this)" class="cat-chip inline-flex items-center gap-1.5 min-h-tap-min px-3.5 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-md" aria-checked="false" role="radio">Other</button>
+          </div>
+        </div>
+
+        <!-- Payment Mode & Paid By -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="flex flex-col gap-2">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Payment mode</span>
+            <div class="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Payment mode">
+              <button type="button" onclick="selectMode(this)" class="mode-chip min-h-tap-min px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface">Cash</button>
+              <button type="button" onclick="selectMode(this)" class="mode-chip min-h-tap-min px-3 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-md">UPI</button>
+              <button type="button" onclick="selectMode(this)" class="mode-chip min-h-tap-min px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface">Card</button>
+            </div>
+          </div>
+
+          <label class="flex flex-col gap-2">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Paid by</span>
+            <select id="paid-by-select" class="w-full min-h-tap-min px-3.5 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none">
+              <option value="Uchit" selected>Uchit (You)</option>
+              <option value="Rahul">Rahul</option>
+              <option value="Meera">Meera</option>
+              <option value="Amit">Amit</option>
+              <option value="Priya">Priya</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- Optional Multiple Payers Toggle -->
+        <label class="inline-flex items-center gap-2.5 min-h-tap-min cursor-pointer">
+          <input id="multi-payer-toggle" type="checkbox" onchange="toggleMultiPayer()" class="w-4 h-4 rounded border-light-outline text-light-primary focus:ring-light-primary">
+          <span class="font-body text-body-md text-light-on-surface">Multiple people paid for this</span>
+        </label>
+
+        <div id="multi-payer-box" class="hidden rounded-md bg-light-surface-container-low border border-light-outline-variant p-3 grid grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-on-surface">Uchit paid (₹)</span>
+            <input type="number" value="1500" class="w-full min-h-tap-min px-3 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md tabular-nums">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-on-surface">Rahul paid (₹)</span>
+            <input type="number" value="850" class="w-full min-h-tap-min px-3 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md tabular-nums">
+          </label>
+        </div>
+
+        <!-- Split Type Tabs & Live Validation -->
+        <div class="flex flex-col gap-3 rounded-lg bg-light-surface-container-low border border-light-outline-variant p-4">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-headline text-title-md text-light-on-surface">Split among</span>
+            <button type="button" onclick="toggleSelectAll()" class="font-label text-label-md text-light-primary min-h-tap-min px-2">Select all</button>
+          </div>
+
+          <!-- Split Type Tabs: Equal | Exact amounts | Percentage | Shares -->
+          <div role="tablist" aria-label="Split type" class="grid grid-cols-4 gap-1 p-1 rounded-md bg-light-surface-container border border-light-outline-variant">
+            <button type="button" role="tab" onclick="setSplitType(&#39;equal&#39;)" id="split-tab-equal" aria-selected="true" class="min-h-tap-min px-2 py-1.5 rounded bg-light-surface-container-lowest text-light-primary shadow-sm font-label text-label-sm">Equal</button>
+            <button type="button" role="tab" onclick="setSplitType(&#39;exact&#39;)" id="split-tab-exact" aria-selected="false" class="min-h-tap-min px-2 py-1.5 rounded text-light-on-surface-variant font-label text-label-sm">Exact ₹</button>
+            <button type="button" role="tab" onclick="setSplitType(&#39;percent&#39;)" id="split-tab-percent" aria-selected="false" class="min-h-tap-min px-2 py-1.5 rounded text-light-on-surface-variant font-label text-label-sm">%</button>
+            <button type="button" role="tab" onclick="setSplitType(&#39;shares&#39;)" id="split-tab-shares" aria-selected="false" class="min-h-tap-min px-2 py-1.5 rounded text-light-on-surface-variant font-label text-label-sm">Shares</button>
+          </div>
+
+          <!-- Member Split Rows -->
+          <div id="split-members-list" class="flex flex-col gap-2">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Live Validation Indicator -->
+          <div id="split-validation-bar" class="rounded-md bg-success-container text-on-success-container px-3.5 py-2.5 flex items-center justify-between">
+            <span id="split-status-text" class="font-label text-label-md">₹0 left to assign · Balanced</span>
+            <span id="split-total-check" class="font-label text-label-md tabular-nums">₹2,350 / ₹2,350</span>
+          </div>
+        </div>
+
+        <!-- Optional Note & Receipt Photo -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-light-on-surface">Note <span class="text-light-on-surface-variant font-normal">(optional)</span></span>
+            <input type="text" placeholder="e.g. Included tip" class="w-full min-h-tap-min px-3.5 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none">
+          </label>
+
+          <div class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-light-on-surface">Receipt photo <span class="text-light-on-surface-variant font-normal">(optional)</span></span>
+            <div class="flex items-center gap-3 p-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant min-h-tap-min">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAVtT_4ih4V-vwpwTOQojS-FscfmT0CTwyQjzK0102tFJgh_jxNz7RUzY19EuJew6PbPeouO2mURH9GNEa3UvxxLS-G30kHMj9h5NcRI8dVu5jsiA5m-4tEGEbqgFeKsXrDUOp3BIk_Z762F74EhEPpqdIPGzO34tv_AGgyGrS8EAYTV1yy6GX346mJyh-bDXDz4knjBMhWOdKjh-uCfdB59iUSaTOMg2YenOuRTj6JJjcFutP-80C3" alt="Attached dinner receipt" class="w-10 h-10 rounded object-cover shrink-0">
+              <span class="font-body text-body-sm text-light-on-surface-variant flex-1 truncate">brittos_bill.jpg</span>
+              <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">check_circle</span>
+            </div>
+          </div>
+        </div>
+
+      </form>
+
+      <!-- Footer Actions -->
+      <footer class="px-5 py-4 border-t border-light-outline-variant flex items-center gap-3 shrink-0 bg-light-surface-container-lowest rounded-b-lg">
+        <a href="../trip-dashboard/TripDashboard.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="flex-1 inline-flex items-center justify-center min-h-tap-min px-5 py-2.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low">
+          Cancel
+        </a>
+        <button id="save-expense-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="window.location.href=&#39;../trip-dashboard/TripDashboard.html&#39;" class="flex-1 inline-flex items-center justify-center min-h-tap-min px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary shadow-sm font-label text-label-lg hover:bg-light-primary-container">
+          Save expense
+        </button>
+      </footer>
+
+    </section>
+
+  </div>
+
+  <script>
+    const splitMembers = [
+      { name: 'Uchit (You)', checked: true, val: 470 },
+      { name: 'Rahul', checked: true, val: 470 },
+      { name: 'Meera', checked: true, val: 470 },
+      { name: 'Amit', checked: true, val: 470 },
+      { name: 'Priya', checked: true, val: 470 }
+    ];
+    let currentSplitType = 'equal';
+
+    function renderSplitRows() {
+      const total = parseFloat(document.getElementById('exp-amount').value) || 0;
+      const activeCount = splitMembers.filter(m => m.checked).length;
+      const listEl = document.getElementById('split-members-list');
+
+      if (currentSplitType === 'equal' && activeCount > 0) {
+        const per = Math.round((total / activeCount) * 100) / 100;
+        splitMembers.forEach(m => m.val = m.checked ? per : 0);
+      }
+
+      listEl.innerHTML = splitMembers.map((m, i) => `
+        <div class="flex items-center justify-between gap-3 py-1.5">
+          <label class="inline-flex items-center gap-2.5 min-h-tap-min cursor-pointer flex-1">
+            <input type="checkbox" ${m.checked ? 'checked' : ''} onchange="toggleMemberSplit(${i})" class="w-4 h-4 rounded border-light-outline text-light-primary focus:ring-light-primary">
+            <span class="font-body text-body-md text-light-on-surface">${m.name}</span>
+          </label>
+          ${currentSplitType === 'equal'
+            ? `<span class="font-label text-label-md text-light-on-surface tabular-nums">₹${m.val.toLocaleString('en-IN')}</span>`
+            : `<input type="number" value="${m.val}" oninput="updateManualSplit(${i}, this.value)" class="w-24 min-h-[38px] px-2.5 py-1 rounded bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-right tabular-nums">`
+          }
+        </div>
+      `).join('');
+
+      validateSplitTotal();
+    }
+
+    function toggleMemberSplit(i) {
+      splitMembers[i].checked = !splitMembers[i].checked;
+      renderSplitRows();
+    }
+
+    function toggleSelectAll() {
+      const allChecked = splitMembers.every(m => m.checked);
+      splitMembers.forEach(m => m.checked = !allChecked);
+      renderSplitRows();
+    }
+
+    function updateManualSplit(i, val) {
+      splitMembers[i].val = parseFloat(val) || 0;
+      validateSplitTotal();
+    }
+
+    function validateSplitTotal() {
+      const total = parseFloat(document.getElementById('exp-amount').value) || 0;
+      const assigned = splitMembers.reduce((s, m) => s + (m.checked ? m.val : 0), 0);
+      const diff = Math.round((total - assigned) * 100) / 100;
+
+      const bar = document.getElementById('split-validation-bar');
+      const status = document.getElementById('split-status-text');
+      const check = document.getElementById('split-total-check');
+
+      check.textContent = `₹${assigned.toLocaleString('en-IN')} / ₹${total.toLocaleString('en-IN')}`;
+      if (Math.abs(diff) < 0.5 && total > 0) {
+        bar.className = 'rounded-md bg-success-container text-on-success-container px-3.5 py-2.5 flex items-center justify-between';
+        status.textContent = '₹0 left to assign · Balanced';
+      } else {
+        bar.className = 'rounded-md bg-light-error-container text-light-on-error-container px-3.5 py-2.5 flex items-center justify-between';
+        status.textContent = `₹${Math.abs(diff).toLocaleString('en-IN')} left to assign`;
+      }
+    }
+
+    function setSplitType(type) {
+      currentSplitType = type;
+      ['equal', 'exact', 'percent', 'shares'].forEach(t => {
+        const btn = document.getElementById('split-tab-' + t);
+        const active = t === type;
+        btn.setAttribute('aria-selected', active);
+        btn.className = active
+          ? 'min-h-tap-min px-2 py-1.5 rounded bg-light-surface-container-lowest text-light-primary shadow-sm font-label text-label-sm'
+          : 'min-h-tap-min px-2 py-1.5 rounded text-light-on-surface-variant font-label text-label-sm';
+      });
+      renderSplitRows();
+    }
+
+    function recalcSplit() {
+      const amt = parseFloat(document.getElementById('exp-amount').value) || 0;
+      document.getElementById('amount-error').classList.toggle('hidden', amt > 0);
+      renderSplitRows();
+    }
+
+    function updateDescCount() {
+      const val = document.getElementById('exp-desc').value;
+      document.getElementById('desc-count').textContent = `${val.length} / 80`;
+      document.getElementById('desc-error').classList.toggle('hidden', val.trim().length > 0);
+    }
+
+    function selectCat(btn) {
+      document.querySelectorAll('.cat-chip').forEach(b => {
+        b.className = 'cat-chip inline-flex items-center gap-1.5 min-h-tap-min px-3.5 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-md';
+        b.setAttribute('aria-checked', 'false');
+      });
+      btn.className = 'cat-chip inline-flex items-center gap-1.5 min-h-tap-min px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md';
+      btn.setAttribute('aria-checked', 'true');
+    }
+
+    function selectMode(btn) {
+      document.querySelectorAll('.mode-chip').forEach(b => {
+        b.className = 'mode-chip min-h-tap-min px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-light-on-surface';
+      });
+      btn.className = 'mode-chip min-h-tap-min px-3 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-md';
+    }
+
+    function toggleMultiPayer() {
+      const checked = document.getElementById('multi-payer-toggle').checked;
+      document.getElementById('multi-payer-box').classList.toggle('hidden', !checked);
+    }
+
+    renderSplitRows();
+  </script>
+
+
+</body></html>

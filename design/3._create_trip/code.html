@@ -1,0 +1,409 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Trip — TripKhata</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-teal': '#0F766E',
+        'brand-amber': '#F59E0B',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#005C55',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F766E',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#855300',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEF3C7',
+        'light-on-secondary-container': '#684000',
+        'light-tertiary': '#7F4025',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFE5DB',
+        'light-on-tertiary-container': '#552007',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-surface-container-highest': '#94A3B8',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#1E293B',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#5EEAD4',
+        'dark-primary': '#5EEAD4',
+        'dark-on-primary': '#003733',
+        'dark-primary-container': '#0F766E',
+        'dark-on-primary-container': '#CCFBF1',
+        'dark-secondary': '#FBBF24',
+        'dark-on-secondary': '#451A03',
+        'dark-secondary-container': '#78350F',
+        'dark-on-secondary-container': '#FEF3C7',
+        'dark-tertiary': '#FFB598',
+        'dark-on-tertiary': '#552007',
+        'dark-tertiary-container': '#7F4025',
+        'dark-on-tertiary-container': '#FFE5DB',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F172A',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#0F172A',
+        'dark-surface-dim': '#0B1120',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#090D16',
+        'dark-surface-container-low': '#1E293B',
+        'dark-surface-container': '#273549',
+        'dark-surface-container-high': '#334155',
+        'dark-surface-container-highest': '#475569',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-variant': '#334155',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#F1F5F9',
+        'dark-inverse-on-surface': '#1E293B',
+        'dark-inverse-primary': '#0F766E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+        'tap-min': '44px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Task Flow Contextual Header (no bottom nav) -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-2xl mx-auto px-page-margin h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <a href="../my-trips/MyTrips.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to My Trips" class="inline-flex items-center justify-center w-tap-min h-tap-min rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <h1 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Create Trip</h1>
+        </div>
+
+        <!-- Read-only Currency Chip -->
+        <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface">
+          <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">lock</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">₹ INR</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Multi-section Form -->
+    <main class="max-w-2xl w-full mx-auto px-page-margin py-6 flex-1">
+      <form id="create-trip-form" class="flex flex-col gap-6" novalidate>
+
+        <!-- Section 1: Trip Basics -->
+        <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-5 flex flex-col gap-4">
+          <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Trip details</h2>
+
+          <!-- Cover Emoji / Color Picker -->
+          <div class="flex flex-col gap-2">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Cover icon</span>
+            <div class="flex flex-wrap items-center gap-2" role="radiogroup" aria-label="Trip cover icon">
+              <button type="button" onclick="selectEmoji(this, &#39;🏖️&#39;)" class="emoji-btn min-w-tap-min min-h-tap-min rounded-md bg-light-surface-container-low border-2 border-light-primary text-title-lg flex items-center justify-center" aria-checked="true" role="radio">🏖️</button>
+              <button type="button" onclick="selectEmoji(this, &#39;🏔️&#39;)" class="emoji-btn min-w-tap-min min-h-tap-min rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-title-lg flex items-center justify-center" aria-checked="false" role="radio">🏔️</button>
+              <button type="button" onclick="selectEmoji(this, &#39;🏜️&#39;)" class="emoji-btn min-w-tap-min min-h-tap-min rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-title-lg flex items-center justify-center" aria-checked="false" role="radio">🏜️</button>
+              <button type="button" onclick="selectEmoji(this, &#39;🏕️&#39;)" class="emoji-btn min-w-tap-min min-h-tap-min rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-title-lg flex items-center justify-center" aria-checked="false" role="radio">🏕️</button>
+              <button type="button" onclick="selectEmoji(this, &#39;🚆&#39;)" class="emoji-btn min-w-tap-min min-h-tap-min rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-title-lg flex items-center justify-center" aria-checked="false" role="radio">🚆</button>
+            </div>
+          </div>
+
+          <!-- Trip Name -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Trip name <span class="text-light-error">*</span></span>
+            <input id="trip-name" type="text" value="Goa Beach Escape" minlength="3" maxlength="50" placeholder="e.g. Goa Beach Escape" oninput="validateTripForm()" class="w-full min-h-tap-min px-3.5 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none">
+            <span id="trip-name-error" role="alert" class="hidden font-body text-body-sm text-light-error" data-design-text-token="body-sm">Trip name must be between 3 and 50 characters.</span>
+          </label>
+
+          <!-- Destination (Optional) -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Destination <span class="text-light-on-surface-variant font-normal">(optional)</span></span>
+            <input id="trip-destination" type="text" value="North Goa, India" placeholder="e.g. Manali, Himachal Pradesh" class="w-full min-h-tap-min px-3.5 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none">
+          </label>
+        </section>
+
+        <!-- Section 2: Dates -->
+        <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-5 flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Trip dates</h2>
+            <span id="days-count-badge" class="inline-flex items-center px-3 py-1 rounded-full bg-light-surface-container-low text-light-primary font-label text-label-md tabular-nums">5 days</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Start date <span class="text-light-error">*</span></span>
+              <input id="start-date" type="date" value="2026-12-12" onchange="validateTripForm()" class="w-full min-h-tap-min px-3.5 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none">
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">End date <span class="text-light-error">*</span></span>
+              <input id="end-date" type="date" value="2026-12-16" onchange="validateTripForm()" class="w-full min-h-tap-min px-3.5 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none">
+            </label>
+          </div>
+          <span id="date-error" role="alert" class="hidden font-body text-body-sm text-light-error" data-design-text-token="body-sm">End date cannot be before start date, and trips are limited to 60 days.</span>
+        </section>
+
+        <!-- Section 3: Members -->
+        <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-5 flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Members (min 2)</h2>
+            <span id="member-count-label" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">5 added</span>
+          </div>
+
+          <!-- Member Chips -->
+          <div id="member-chips-container" class="flex flex-wrap items-center gap-2">
+            <!-- Signed-in user (Admin, non-removable) -->
+            <span class="inline-flex items-center gap-2 min-h-tap-min pl-2 pr-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">U</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">You (Admin)</span>
+            </span>
+          </div>
+
+          <!-- Add Member Inline Row -->
+          <div class="flex flex-col gap-3 pt-2 border-t border-light-outline-variant">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Friend&#39;s name</span>
+                <input id="new-member-name" type="text" placeholder="e.g. Rohan" class="w-full min-h-tap-min px-3.5 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Phone or email <span class="text-light-on-surface-variant font-normal">(optional)</span></span>
+                <input id="new-member-contact" type="text" placeholder="+91 98xxx or email" class="w-full min-h-tap-min px-3.5 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none">
+              </label>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <label class="inline-flex items-center gap-2 min-h-tap-min cursor-pointer">
+                <input id="new-member-guest" type="checkbox" class="w-4 h-4 rounded border-light-outline text-light-primary focus:ring-light-primary">
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Guest (no account)</span>
+              </label>
+
+              <button type="button" onclick="addMember()" class="inline-flex items-center gap-1.5 min-h-tap-min px-4 py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-primary font-label text-label-md hover:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+                <span>Add member</span>
+              </button>
+            </div>
+            <span id="member-error" role="alert" class="hidden font-body text-body-sm text-light-error" data-design-text-token="body-sm"></span>
+          </div>
+        </section>
+
+        <!-- Section 4: Default Split Rule -->
+        <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-5 flex flex-col gap-3">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Default split rule</span>
+            <select id="split-rule" class="w-full min-h-tap-min px-3.5 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none">
+              <option value="equal" selected>Equal among all (default)</option>
+              <option value="custom">Custom per expense</option>
+            </select>
+          </label>
+        </section>
+
+        <!-- Submit Button -->
+        <div class="pt-2 pb-8">
+          <button id="create-trip-submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="window.location.href=&#39;../trip-dashboard/TripDashboard.html&#39;" class="w-full inline-flex items-center justify-center gap-2 min-h-tap-min px-6 py-3 rounded-full bg-light-primary text-light-on-primary shadow-sm hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Create Trip</span>
+          </button>
+        </div>
+
+      </form>
+    </main>
+
+  </div>
+
+  <script>
+    const initialMembers = [
+      { name: 'Rahul', guest: false, color: 'bg-brand-amber text-light-on-surface' },
+      { name: 'Meera', guest: false, color: 'bg-light-tertiary text-light-on-tertiary' },
+      { name: 'Amit', guest: false, color: 'bg-light-secondary text-light-on-secondary' },
+      { name: 'Priya', guest: true, color: 'bg-light-primary-container text-light-on-primary-container' }
+    ];
+    let members = [...initialMembers];
+
+    function renderMembers() {
+      const container = document.getElementById('member-chips-container');
+      const adminChip = container.firstElementChild.outerHTML;
+      const memberChips = members.map((m, idx) => `
+        <span data-component-id="chip-input" data-component-type="chip" data-component-variant="input" class="inline-flex items-center gap-2 min-h-tap-min pl-2 pr-1.5 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface">
+          <span class="inline-flex items-center justify-center w-7 h-7 rounded-full ${m.color} font-label text-label-md">${m.name[0].toUpperCase()}</span>
+          <span class="font-label text-label-md">${m.name}${m.guest ? ' (Guest)' : ''}</span>
+          <button type="button" onclick="removeMember(${idx})" aria-label="Remove ${m.name}" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[16px]">close</span>
+          </button>
+        </span>
+      `).join('');
+      container.innerHTML = adminChip + memberChips;
+      document.getElementById('member-count-label').textContent = `${members.length + 1} added`;
+      validateTripForm();
+    }
+
+    function removeMember(idx) {
+      members.splice(idx, 1);
+      renderMembers();
+    }
+
+    function addMember() {
+      const nameInput = document.getElementById('new-member-name');
+      const guestCheck = document.getElementById('new-member-guest');
+      const errEl = document.getElementById('member-error');
+      const name = nameInput.value.trim();
+
+      if (!name) {
+        errEl.textContent = 'Enter a friend’s name to add them.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (name.toLowerCase() === 'you' || members.some(m => m.name.toLowerCase() === name.toLowerCase())) {
+        errEl.textContent = 'Member names must be unique within the trip.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      errEl.classList.add('hidden');
+      members.push({ name, guest: guestCheck.checked, color: 'bg-light-primary text-light-on-primary' });
+      nameInput.value = '';
+      document.getElementById('new-member-contact').value = '';
+      guestCheck.checked = false;
+      renderMembers();
+    }
+
+    function selectEmoji(btn, emoji) {
+      document.querySelectorAll('.emoji-btn').forEach(b => {
+        b.classList.remove('border-2', 'border-light-primary', 'bg-light-surface-container-low');
+        b.classList.add('border', 'border-light-outline-variant', 'bg-light-surface-container-lowest');
+        b.setAttribute('aria-checked', 'false');
+      });
+      btn.classList.remove('border', 'border-light-outline-variant', 'bg-light-surface-container-lowest');
+      btn.classList.add('border-2', 'border-light-primary', 'bg-light-surface-container-low');
+      btn.setAttribute('aria-checked', 'true');
+    }
+
+    function validateTripForm() {
+      const nameVal = document.getElementById('trip-name').value.trim();
+      const nameErr = document.getElementById('trip-name-error');
+      const nameValid = nameVal.length >= 3 && nameVal.length <= 50;
+      nameErr.classList.toggle('hidden', nameValid);
+
+      const start = new Date(document.getElementById('start-date').value);
+      const end = new Date(document.getElementById('end-date').value);
+      const dateErr = document.getElementById('date-error');
+      const badge = document.getElementById('days-count-badge');
+
+      let dateValid = false;
+      if (!isNaN(start) && !isNaN(end)) {
+        const diffDays = Math.round((end - start) / (1000 * 60 * 60 * 24)) + 1;
+        if (diffDays >= 1 && diffDays <= 60) {
+          dateValid = true;
+          badge.textContent = `${diffDays} ${diffDays === 1 ? 'day' : 'days'}`;
+        } else {
+          badge.textContent = 'Invalid range';
+        }
+      }
+      dateErr.classList.toggle('hidden', dateValid);
+
+      const membersValid = members.length >= 1; // +1 admin = min 2
+      const memberErr = document.getElementById('member-error');
+      if (!membersValid) {
+        memberErr.textContent = 'Add at least 1 more member (minimum 2 total).';
+        memberErr.classList.remove('hidden');
+      }
+
+      const submitBtn = document.getElementById('create-trip-submit');
+      const allValid = nameValid && dateValid && membersValid;
+      submitBtn.disabled = !allValid;
+      submitBtn.classList.toggle('opacity-50', !allValid);
+      submitBtn.classList.toggle('cursor-not-allowed', !allValid);
+    }
+
+    renderMembers();
+  </script>
+
+
+</body></html>

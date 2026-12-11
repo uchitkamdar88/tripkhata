@@ -1,0 +1,564 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trip Dashboard — TripKhata</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-teal': '#0F766E',
+        'brand-amber': '#F59E0B',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#005C55',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F766E',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#855300',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEF3C7',
+        'light-on-secondary-container': '#684000',
+        'light-tertiary': '#7F4025',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFE5DB',
+        'light-on-tertiary-container': '#552007',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-surface-container-highest': '#94A3B8',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#1E293B',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#5EEAD4',
+        'dark-primary': '#5EEAD4',
+        'dark-on-primary': '#003733',
+        'dark-primary-container': '#0F766E',
+        'dark-on-primary-container': '#CCFBF1',
+        'dark-secondary': '#FBBF24',
+        'dark-on-secondary': '#451A03',
+        'dark-secondary-container': '#78350F',
+        'dark-on-secondary-container': '#FEF3C7',
+        'dark-tertiary': '#FFB598',
+        'dark-on-tertiary': '#552007',
+        'dark-tertiary-container': '#7F4025',
+        'dark-on-tertiary-container': '#FFE5DB',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F172A',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#0F172A',
+        'dark-surface-dim': '#0B1120',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#090D16',
+        'dark-surface-container-low': '#1E293B',
+        'dark-surface-container': '#273549',
+        'dark-surface-container-high': '#334155',
+        'dark-surface-container-highest': '#475569',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-variant': '#334155',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#F1F5F9',
+        'dark-inverse-on-surface': '#1E293B',
+        'dark-inverse-primary': '#0F766E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+        'tap-min': '44px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] flex flex-col pb-24 md:pb-12" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header + Desktop Nav -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-5xl mx-auto px-page-margin h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <a href="../my-trips/MyTrips.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to My Trips" class="inline-flex items-center justify-center w-tap-min h-tap-min rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <div class="flex flex-col min-w-0">
+            <h1 class="font-headline text-title-lg text-light-on-surface truncate" data-design-text-token="title-lg">Goa Beach Escape</h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">12 Dec – 16 Dec 2026 · 5 friends</p>
+          </div>
+        </div>
+
+        <!-- Desktop Top Navigation -->
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1">
+          <a href="../my-trips/MyTrips.html" class="inline-flex items-center gap-2 min-h-tap-min px-4 py-2 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">luggage</span>
+            <span>Trips</span>
+          </a>
+          <a href="../trip-dashboard/TripDashboard.html" aria-current="page" class="inline-flex items-center gap-2 min-h-tap-min px-4 py-2 rounded-full bg-light-surface-container-low text-light-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">receipt_long</span>
+            <span>Expenses</span>
+          </a>
+          <a href="../settle-report/SettleAndReport.html" class="inline-flex items-center gap-2 min-h-tap-min px-4 py-2 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">handshake</span>
+            <span>Settle</span>
+          </a>
+          <a href="../settle-report/SettleAndReport.html#report" class="inline-flex items-center gap-2 min-h-tap-min px-4 py-2 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">description</span>
+            <span>Report</span>
+          </a>
+        </nav>
+
+        <a href="../settle-report/SettleAndReport.html" class="inline-flex items-center gap-1.5 min-h-tap-min px-3.5 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-primary font-label text-label-md hover:border-light-primary shrink-0">
+          <span>Settle up</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-5xl w-full mx-auto px-page-margin pt-5 flex flex-col gap-5">
+
+      <!-- Summary Card -->
+      <section aria-label="Trip spend summary" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-4 grid grid-cols-3 gap-3">
+        <div class="flex flex-col gap-0.5">
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Total Spend</span>
+          <span class="font-headline text-headline-sm md:text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-sm">₹24,650</span>
+        </div>
+        <div class="flex flex-col gap-0.5 border-l border-light-outline-variant pl-3">
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Per-person avg</span>
+          <span class="font-headline text-headline-sm md:text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-sm">₹4,930</span>
+        </div>
+        <div class="flex flex-col gap-0.5 border-l border-light-outline-variant pl-3">
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Your net balance</span>
+          <span class="font-headline text-headline-sm md:text-headline-md text-success tabular-nums" data-design-text-token="headline-sm">+₹1,450</span>
+          <span class="font-label text-label-sm text-success">You get back</span>
+        </div>
+      </section>
+
+      <!-- Top Tabs: Days | Members | Balances -->
+      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex flex-col gap-4">
+        <div role="tablist" aria-label="Trip sections" class="grid grid-cols-3 gap-1 p-1 rounded-md bg-light-surface-container-low border border-light-outline-variant">
+          <button role="tab" id="tab-days" aria-selected="true" aria-controls="panel-days" tabindex="0" onclick="switchDashTab(&#39;days&#39;)" class="min-h-tap-min px-3 py-2 rounded bg-light-surface-container-lowest text-light-primary shadow-sm font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span data-design-text-token="label-lg">Days</span>
+          </button>
+          <button role="tab" id="tab-members" aria-selected="false" aria-controls="panel-members" tabindex="-1" onclick="switchDashTab(&#39;members&#39;)" class="min-h-tap-min px-3 py-2 rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span data-design-text-token="label-lg">Members</span>
+          </button>
+          <button role="tab" id="tab-balances" aria-selected="false" aria-controls="panel-balances" tabindex="-1" onclick="switchDashTab(&#39;balances&#39;)" class="min-h-tap-min px-3 py-2 rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span data-design-text-token="label-lg">Balances</span>
+          </button>
+        </div>
+
+        <!-- PANEL 1: DAYS -->
+        <div role="tabpanel" id="panel-days" aria-labelledby="tab-days" tabindex="0" class="flex flex-col gap-4">
+
+          <!-- Horizontal Scrollable Day Selector -->
+          <div class="flex items-center gap-2 overflow-x-auto pb-1" role="group" aria-label="Select trip day">
+            <button type="button" onclick="selectDay(1)" id="day-pill-1" class="day-pill shrink-0 flex flex-col items-center min-w-[76px] min-h-tap-min px-3 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface">
+              <span class="font-label text-label-md">Day 1</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant flex items-center gap-1">12 Dec <span class="w-1.5 h-1.5 rounded-full bg-brand-amber" aria-label="Has expenses"></span></span>
+            </button>
+            <button type="button" onclick="selectDay(2)" id="day-pill-2" class="day-pill shrink-0 flex flex-col items-center min-w-[76px] min-h-tap-min px-3 py-2 rounded-md bg-light-primary text-light-on-primary shadow-sm">
+              <span class="font-label text-label-md">Day 2</span>
+              <span class="font-body text-body-sm flex items-center gap-1">13 Dec <span class="w-1.5 h-1.5 rounded-full bg-brand-amber" aria-label="Has expenses"></span></span>
+            </button>
+            <button type="button" onclick="selectDay(3)" id="day-pill-3" class="day-pill shrink-0 flex flex-col items-center min-w-[76px] min-h-tap-min px-3 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface">
+              <span class="font-label text-label-md">Day 3</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant flex items-center gap-1">14 Dec <span class="w-1.5 h-1.5 rounded-full bg-brand-amber" aria-label="Has expenses"></span></span>
+            </button>
+            <button type="button" onclick="selectDay(4)" id="day-pill-4" class="day-pill shrink-0 flex flex-col items-center min-w-[76px] min-h-tap-min px-3 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface">
+              <span class="font-label text-label-md">Day 4</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">15 Dec</span>
+            </button>
+            <button type="button" onclick="selectDay(5)" id="day-pill-5" class="day-pill shrink-0 flex flex-col items-center min-w-[76px] min-h-tap-min px-3 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface">
+              <span class="font-label text-label-md">Day 5</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant flex items-center gap-1">16 Dec <span class="w-1.5 h-1.5 rounded-full bg-brand-amber" aria-label="Has expenses"></span></span>
+            </button>
+          </div>
+
+          <!-- Expense List Container -->
+          <div id="day-expenses-container" class="flex flex-col gap-3">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Day Total Footer -->
+          <div id="day-total-bar" class="rounded-md bg-light-surface-container-low border border-light-outline-variant px-4 py-3 flex items-center justify-between">
+            <span id="day-total-label" class="font-label text-label-lg text-light-on-surface">Day 2 total</span>
+            <span id="day-total-amount" class="font-headline text-headline-sm text-light-on-surface tabular-nums">₹4,150</span>
+          </div>
+        </div>
+
+        <!-- PANEL 2: MEMBERS -->
+        <div role="tabpanel" id="panel-members" aria-labelledby="tab-members" tabindex="0" class="hidden flex flex-col gap-3">
+          <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm divide-y divide-light-outline-variant">
+            <div class="p-4 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg">U</span>
+                <div class="flex flex-col">
+                  <span class="font-headline text-title-md text-light-on-surface">Uchit (You)</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Paid ₹6,380 · Share ₹4,930</span>
+                </div>
+              </div>
+              <span class="font-label text-label-lg text-success tabular-nums">+₹1,450</span>
+            </div>
+            <div class="p-4 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-brand-amber text-light-on-surface font-label text-label-lg">R</span>
+                <div class="flex flex-col">
+                  <span class="font-headline text-title-md text-light-on-surface">Rahul</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Paid ₹3,680 · Share ₹4,930</span>
+                </div>
+              </div>
+              <span class="font-label text-label-lg text-light-error tabular-nums">-₹1,250</span>
+            </div>
+            <div class="p-4 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-tertiary text-light-on-tertiary font-label text-label-lg">M</span>
+                <div class="flex flex-col">
+                  <span class="font-headline text-title-md text-light-on-surface">Meera</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Paid ₹4,730 · Share ₹4,930</span>
+                </div>
+              </div>
+              <span class="font-label text-label-lg text-light-error tabular-nums">-₹200</span>
+            </div>
+            <div class="p-4 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-lg">A</span>
+                <div class="flex flex-col">
+                  <span class="font-headline text-title-md text-light-on-surface">Amit</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Paid ₹4,290 · Share ₹4,930</span>
+                </div>
+              </div>
+              <span class="font-label text-label-lg text-light-error tabular-nums">-₹640</span>
+            </div>
+            <div class="p-4 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-lg">P</span>
+                <div class="flex flex-col">
+                  <span class="font-headline text-title-md text-light-on-surface">Priya</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Paid ₹5,570 · Share ₹4,930</span>
+                </div>
+              </div>
+              <span class="font-label text-label-lg text-success tabular-nums">+₹640</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 3: BALANCES -->
+        <div role="tabpanel" id="panel-balances" aria-labelledby="tab-balances" tabindex="0" class="hidden flex flex-col gap-3">
+          <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-4 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-brand-amber text-light-on-surface font-label text-label-md">R</span>
+              <p class="font-body text-body-md text-light-on-surface"><strong>Rahul</strong> owes <strong>Uchit</strong></p>
+            </div>
+            <span class="font-headline text-title-lg text-success tabular-nums">₹1,250</span>
+          </div>
+          <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-4 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-tertiary text-light-on-tertiary font-label text-label-md">M</span>
+              <p class="font-body text-body-md text-light-on-surface"><strong>Meera</strong> owes <strong>Uchit</strong></p>
+            </div>
+            <span class="font-headline text-title-lg text-success tabular-nums">₹200</span>
+          </div>
+          <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-4 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-md">A</span>
+              <p class="font-body text-body-md text-light-on-surface"><strong>Amit</strong> owes <strong>Priya</strong></p>
+            </div>
+            <span class="font-headline text-title-lg text-light-on-surface tabular-nums">₹640</span>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Expense Detail & Delete Confirmation Modal -->
+    <div id="expense-detail-modal" class="hidden fixed inset-0 z-40 bg-light-on-surface/40 flex items-end md:items-center justify-center p-0 md:p-4" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+      <div class="w-full md:max-w-md rounded-t-xl md:rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-lg p-5 flex flex-col gap-4">
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex flex-col gap-0.5">
+            <span id="detail-category" class="font-label text-label-md text-light-primary uppercase">Food</span>
+            <h2 id="detail-title" class="font-headline text-headline-md text-light-on-surface">Dinner at Britto&#39;s</h2>
+          </div>
+          <button type="button" onclick="closeExpenseDetail()" aria-label="Close details" class="inline-flex items-center justify-center w-tap-min h-tap-min rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+
+        <div class="rounded-md bg-light-surface-container-low p-4 flex items-center justify-between">
+          <span class="font-body text-body-md text-light-on-surface-variant">Total amount</span>
+          <span id="detail-amount" class="font-headline text-headline-md text-light-on-surface tabular-nums">₹2,350</span>
+        </div>
+
+        <p id="detail-meta" class="font-body text-body-md text-light-on-surface-variant">Paid by Uchit · Split equally among 5 · UPI · 8:45 PM</p>
+
+        <div id="detail-actions" class="flex items-center gap-3 pt-2">
+          <a href="../add-edit-expense/AddEditExpense.html" class="flex-1 inline-flex items-center justify-center gap-2 min-h-tap-min px-4 py-2.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:border-light-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+            <span>Edit</span>
+          </a>
+          <button type="button" onclick="showDeleteConfirm()" class="flex-1 inline-flex items-center justify-center gap-2 min-h-tap-min px-4 py-2.5 rounded-full bg-light-error text-light-on-error font-label text-label-lg hover:opacity-90">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+            <span>Delete</span>
+          </button>
+        </div>
+
+        <!-- Delete Confirmation Dialog -->
+        <div id="delete-confirm-box" class="hidden rounded-md bg-light-error-container border border-light-error p-4 flex flex-col gap-3">
+          <p class="font-body text-body-md text-light-on-error-container">Delete this expense? Balances will recalculate for all 5 members.</p>
+          <div class="flex items-center justify-end gap-2">
+            <button type="button" onclick="hideDeleteConfirm()" class="min-h-tap-min px-4 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface font-label text-label-md">Cancel</button>
+            <button type="button" onclick="closeExpenseDetail()" class="min-h-tap-min px-4 py-2 rounded-full bg-light-error text-light-on-error font-label text-label-md">Confirm delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Action Button (+ Add Expense) -->
+    <a href="../add-edit-expense/AddEditExpense.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="fixed bottom-20 right-4 md:bottom-8 md:right-8 z-20 inline-flex items-center justify-center gap-2 min-h-tap-min px-5 py-3 rounded-full bg-light-primary-container text-light-on-primary-container shadow-md hover:bg-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+      <span class="font-label text-label-lg" data-design-text-token="label-lg">Add Expense</span>
+    </a>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav aria-label="Bottom navigation" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-light-surface-container-lowest border-t border-light-outline-variant">
+      <div class="grid grid-cols-4 h-16">
+        <a href="../my-trips/MyTrips.html" class="flex flex-col items-center justify-center gap-0.5 min-h-tap-min text-light-on-surface-variant hover:text-light-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">luggage</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Trips</span>
+        </a>
+        <a href="../trip-dashboard/TripDashboard.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 min-h-tap-min text-light-primary">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">receipt_long</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Expenses</span>
+        </a>
+        <a href="../settle-report/SettleAndReport.html" class="flex flex-col items-center justify-center gap-0.5 min-h-tap-min text-light-on-surface-variant hover:text-light-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">handshake</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Settle</span>
+        </a>
+        <a href="../settle-report/SettleAndReport.html#report" class="flex flex-col items-center justify-center gap-0.5 min-h-tap-min text-light-on-surface-variant hover:text-light-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">description</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Report</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    const expensesByDay = {
+      1: [
+        { id: 101, title: 'Hotel booking', category: 'Stay', icon: 'hotel', paidBy: 'Uchit', initial: 'U', avatarClass: 'bg-light-primary text-light-on-primary', amount: 8400, split: 'Split among 5', mode: 'Card', time: '2:15 PM' },
+        { id: 102, title: 'Airport cab to Calangute', category: 'Transport', icon: 'local_taxi', paidBy: 'Rahul', initial: 'R', avatarClass: 'bg-brand-amber text-light-on-surface', amount: 1650, split: 'Split among 5', mode: 'UPI', time: '4:30 PM' }
+      ],
+      2: [
+        { id: 201, title: "Dinner at Britto's", category: 'Food', icon: 'restaurant', paidBy: 'Uchit', initial: 'U', avatarClass: 'bg-light-primary text-light-on-primary', amount: 2350, split: 'Split among 5', mode: 'UPI', time: '8:45 PM' },
+        { id: 202, title: 'Petrol', category: 'Fuel/Toll', icon: 'local_gas_station', paidBy: 'Rahul', initial: 'R', avatarClass: 'bg-brand-amber text-light-on-surface', amount: 1800, split: 'Split among 5', mode: 'Cash', time: '11:20 AM' }
+      ],
+      3: [
+        { id: 301, title: 'Scooter rentals (3 bikes)', category: 'Transport', icon: 'two_wheeler', paidBy: 'Priya', initial: 'P', avatarClass: 'bg-light-primary-container text-light-on-primary-container', amount: 2400, split: 'Split among 5', mode: 'Cash', time: '10:00 AM' },
+        { id: 302, title: 'Beach shack lunch', category: 'Food', icon: 'restaurant', paidBy: 'Meera', initial: 'M', avatarClass: 'bg-light-tertiary text-light-on-tertiary', amount: 3150, split: 'Split among 5', mode: 'UPI', time: '2:10 PM' }
+      ],
+      4: [],
+      5: [
+        { id: 501, title: 'Checkout breakfast & coffee', category: 'Food', icon: 'coffee', paidBy: 'Amit', initial: 'A', avatarClass: 'bg-light-secondary text-light-on-secondary', amount: 1450, split: 'Split among 5', mode: 'UPI', time: '9:30 AM' },
+        { id: 502, title: 'Return cab & toll', category: 'Transport', icon: 'local_taxi', paidBy: 'Uchit', initial: 'U', avatarClass: 'bg-light-primary text-light-on-primary', amount: 3450, split: 'Split among 5', mode: 'Card', time: '1:45 PM' }
+      ]
+    };
+
+    function selectDay(day) {
+      document.querySelectorAll('.day-pill').forEach((pill, idx) => {
+        const isSel = idx + 1 === day;
+        pill.className = isSel
+          ? 'day-pill shrink-0 flex flex-col items-center min-w-[76px] min-h-tap-min px-3 py-2 rounded-md bg-light-primary text-light-on-primary shadow-sm'
+          : 'day-pill shrink-0 flex flex-col items-center min-w-[76px] min-h-tap-min px-3 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface';
+      });
+
+      const list = expensesByDay[day] || [];
+      const container = document.getElementById('day-expenses-container');
+      const totalBar = document.getElementById('day-total-bar');
+
+      if (list.length === 0) {
+        totalBar.classList.add('hidden');
+        container.innerHTML = `
+          <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-8 flex flex-col items-center text-center gap-3">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container-low text-light-primary">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">event_available</span>
+            </span>
+            <h2 class="font-headline text-title-lg text-light-on-surface">No shared expenses on this day</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">Nothing was logged for the group on Day ${day}.</p>
+            <a href="../add-edit-expense/AddEditExpense.html" class="inline-flex items-center gap-1.5 min-h-tap-min px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span>Add expense</span>
+            </a>
+          </div>
+        `;
+        return;
+      }
+
+      totalBar.classList.remove('hidden');
+      const dayTotal = list.reduce((sum, e) => sum + e.amount, 0);
+      document.getElementById('day-total-label').textContent = `Day ${day} total`;
+      document.getElementById('day-total-amount').textContent = `₹${dayTotal.toLocaleString('en-IN')}`;
+
+      container.innerHTML = list.map(e => `
+        <div
+          role="button"
+          tabindex="0"
+          onclick='openExpenseDetail(${JSON.stringify(e)})'
+          data-component-id="card-interactive-2"
+          data-component-type="card"
+          data-component-variant="interactive"
+          class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-4 flex items-center justify-between gap-3 hover:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary cursor-pointer"
+        >
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-surface-container-low text-light-primary shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">${e.icon}</span>
+            </span>
+            <div class="flex flex-col gap-1 min-w-0">
+              <h3 class="font-headline text-title-md text-light-on-surface truncate">${e.title}</h3>
+              <div class="flex flex-wrap items-center gap-1.5 font-body text-body-sm text-light-on-surface-variant">
+                <span class="inline-flex items-center gap-1">
+                  <span class="inline-flex items-center justify-center w-4 h-4 rounded-full ${e.avatarClass} text-[10px] font-label">${e.initial}</span>
+                  <span>Paid by ${e.paidBy}</span>
+                </span>
+                <span aria-hidden="true">·</span>
+                <span>${e.split}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col items-end gap-1 shrink-0">
+            <span class="font-headline text-title-lg text-light-on-surface tabular-nums">₹${e.amount.toLocaleString('en-IN')}</span>
+            <div class="flex items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded-full bg-light-surface-container-low font-label text-label-sm text-light-on-surface-variant">${e.mode}</span>
+              <span class="font-body text-body-sm text-light-outline tabular-nums">${e.time}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function switchDashTab(tab) {
+      ['days', 'members', 'balances'].forEach(t => {
+        document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById('tab-' + t);
+        const active = t === tab;
+        btn.setAttribute('aria-selected', active);
+        btn.tabIndex = active ? 0 : -1;
+        btn.className = active
+          ? 'min-h-tap-min px-3 py-2 rounded bg-light-surface-container-lowest text-light-primary shadow-sm font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary'
+          : 'min-h-tap-min px-3 py-2 rounded text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary';
+      });
+    }
+
+    function openExpenseDetail(exp) {
+      document.getElementById('detail-category').textContent = exp.category;
+      document.getElementById('detail-title').textContent = exp.title;
+      document.getElementById('detail-amount').textContent = `₹${exp.amount.toLocaleString('en-IN')}`;
+      document.getElementById('detail-meta').textContent = `Paid by ${exp.paidBy} · ${exp.split} · ${exp.mode} · ${exp.time}`;
+      hideDeleteConfirm();
+      document.getElementById('expense-detail-modal').classList.remove('hidden');
+    }
+
+    function closeExpenseDetail() {
+      document.getElementById('expense-detail-modal').classList.add('hidden');
+    }
+
+    function showDeleteConfirm() {
+      document.getElementById('detail-actions').classList.add('hidden');
+      document.getElementById('delete-confirm-box').classList.remove('hidden');
+    }
+
+    function hideDeleteConfirm() {
+      document.getElementById('detail-actions').classList.remove('hidden');
+      document.getElementById('delete-confirm-box').classList.add('hidden');
+    }
+
+    selectDay(2);
+  </script>
+
+
+</body></html>
